@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM bus accumulateSide side-total exact decomposition: tree, framework dot, ones-padding, per-block padding charges (formal)",
+  "claim": "Over the pinned leanEthereum/leanVM@ce9d18fe2679 bus phase (Spec.Verifier.Bus, imported directly), the side total returned by accumulateSide, the leaf decomposition verifyBusBalance runs for the push, pull and count sides, has an exact four-term decomposition with no hypotheses. For every initial form table, side index, block list, side layout, framework fingerprint list, slot-weight list, beta, bus point and GKR tree value, the returned total is exactly the tree value, plus the dot of the framework placements' eqAbove selectors at the point against the beta-shifted framework fingerprints, plus one plus the sum of all framework and table selectors (the ones-padding charge), plus the sum over each table selector paired with its block of the selector times paddingWeight at the block's log-height and row count times one plus the block form's evaluation on the owner table's padding row. So the framework contribution, the ones-padding charge and each block's padding charge enter the side total separately and exactly, with no length, owner, side or layout hypothesis.",
+  "novelty": "Prior bus work gives accumulateSide excess-block invisibility, affine dependence on beta and the side-total fiber. This is the exact decomposition of the returned side total itself for every input: GKR tree value plus the framework-selector dot against the beta-shifted fingerprints plus the ones-padding selector sum plus one plus the per-block padding charges selector * paddingWeight * (block form on the owner padding row + 1), with no hypotheses on forms, side, blocks, layout, fingerprints, weights, beta, point or tree value.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@ce9d18fe2679781bd3e575182234dc4372b176ea formal/Spec/Verifier/Bus.lean (accumulateSide, blockForm, verifyBusBalance) and formal/Spec/Verifier/Layout.lean (Placement.eqAbove, tables, Table.padding), formal/Spec/Verifier/Multilinear.lean (dot, sumE, paddingWeight)",
+      "relationship": "Pinned definitions the theorem is stated over; accumulateSide folds the padding charges into the total but the four-term decomposition is not stated."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PR #4573 (bus accumulateSide exact: excess blocks invisible, excess selectors charged)",
+      "relationship": "Nearest neighbour: truncation behaviour past the selector list. It does not state the exact four-term decomposition of the side total proved here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PR #2714 (bus accumulateSide exact affine in beta)",
+      "relationship": "Beta dependence of the total and owner forms; not the tree/framework/ones-padding/per-block padding decomposition at fixed beta."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PR #3205 (accumulateSide side-total exact joint fiber iff)",
+      "relationship": "Fiber classification of the side total under beta shift; not the exact summand decomposition of the total itself."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PR #812 (accumulateSide overflow defect: out-of-range owner or side drops the block form but still charges)",
+      "relationship": "Overflow behaviour of the form table update; the total decomposition here holds for every owner and side, including out-of-range ones, and is not stated there."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #5698 (keccak-final-slice-weight-gamma-frontier)",
+      "relationship": "Terminal slice-weight decomposition at the Keccak reduction entrypoint; different phase, rows and coefficients from the bus leaf decomposition here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #481 (LeafSound.accumulateSide_leaf_decomposition_mle, credited brick) and PR #5230 (BusInterleaving.stable, credited brick)",
+      "relationship": "Credited accumulateSide bricks: #481 relates both projections to a leaf MLE under shape/depth/framework hypotheses, #5230 is interleaving stability of the whole result. Neither states the hypothesis-free four-term decomposition of the returned total proved here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PR #2292 (accumulateSide total joint fiber classification)",
+      "relationship": "Fiber/surjectivity classification of the side total; not the exact four-term summand decomposition proved here."
+    }
+  ],
+  "research_direction": "leanVM bus phase: exact side-total decomposition of accumulateSide",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Verifier/Bus.lean",
+        "title": "leanVM sumcheck, bus and table sumcheck verifier (pinned)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned module imported directly by the bundle; defines accumulateSide, blockForm and verifyBusBalance, with Placement.eqAbove, tables, Table.padding, dot, sumE and paddingWeight reached through its pinned imports.",
+        "priority_evidence": "Policy v7 pinned leanVM commit ce9d18fe2679781bd3e575182234dc4372b176ea in verified-ethereum .open-math/open-policy.json; protocol da044c0f7b80e61da5d03305fd5391083ab82a94 and policy sha256 89c69349ce0e182352280be2e298f3e9c35563835f022cdeaf85953652556055 rechecked upstream main 2026-12-26."
+      }
+    ],
+    "discovery_basis": "2026-12-26 scan for a fresh verified reserve while #5698 keccak-final-slice-weight-gamma-frontier is in judging (cap 1 per track): banned families avoided entirely (stacked-opening ring/OOD, whir-opening-admission, keccak final-slice gamma, merkle build/climb, sponge, powOk, leanISA step/run/halting, helper/census/decide-hard/textbook/readout/gated/parameter variants). Family keyword searches repo:MuncleUscles/verified-ethereum (authenticated, paced, open+merged+closed) found neighbouring surfaces occupied: blockForm 15, tableWeights 20, fingerprints 29 (open #3079), accumulateSide 26, gkrLayers 9 (open #2117), layoutLimb 14, wordOf 10, jumpConstraints 9, eqKernel/multilinearEval 141. Chosen angle: accumulateSide paddingRows total decomposition 0, accumulateSide onesPadding known 0, accumulateSide total treeValue known onesPadding 0; nearest neighbours #4573, #2714, #3205 and #812 disclosed in prior_art. Re-scan in claim round (search index lag, open competition). Bricks (1218 indexed, live): theorem name 0 matches, accumulateSide 3 credited (#5230 interleaving, #812 overflow, #481 leaf-decomposition MLE under hypotheses), blockForm 1 credited (#812), paddingWeight 8 credited; nearest credited neighbours disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bus-accumulate-side-total-decomposition-frontier.json",
+    "reproduce": "Run pnp check research/submissions/bus-accumulate-side-total-decomposition-frontier.json; locally the source with import Spec.Verifier.Bus prepended compiles under Lean 4.36.0 --trust=0 against the pinned Spec module chain compiled to oleans at the pin, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDD7EA725C85a24f3fBcBA9DCf2E7e339d65CDeA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original exact four-term decomposition theorem and proof for the pinned accumulateSide bus leaf decomposition, including the padding-charge fold projection over the concrete GF(2^192) addition."
+  },
+  "limitations": "Side-total decomposition only: no claim about the returned owner form table, about bus balance soundness or completeness of the GKR walk above it, about which blocks the deployed caller assembles beyond the three sides, or about the Rust prover's behaviour."
+}
